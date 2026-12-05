@@ -355,4 +355,870 @@
             superset: null,
             alts: ["Bizeps Curls KH (stehend)", "Schrägbank-Curls / Kabel-Curls"],
             sets: [
-              { label: "Satz 1", target: "8–12 Wdh.", rir:
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          }
+        ]
+      },
+
+      B: {
+        badge: "Einheit B · Woche 2/3",
+        title: "Upper Chest (+2), RDL & Lat (+2)",
+        warmup: [
+          { id: "wu_ankle", label: "Weighted Ankle Stretch & Schulter-Mobilität" },
+          { id: "wu_hip", label: "Hip Shift & gezielte Aufwärmsätze (ohne Muskelversagen)" }
+        ],
+        exercises: [
+          {
+            id: "fbB_upper_chest",
+            name: "Incline Chest Press (Upper Chest)",
+            muscle: "Upper Chest (+2 Sätze/Woche)",
+            superset: null,
+            alts: ["Incline Chest Press (Schrägbank-Maschine)", "Schrägbankdrücken (Kurzhanteln / LH)"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 3", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 4", target: "8–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbB_rdl",
+            name: "RDL (Rumänisches Kreuzheben)",
+            muscle: "Hamstrings / Glutes",
+            superset: null,
+            alts: ["RDL (Langhantel / Kurzhanteln)", "Beinbeuger liegend/sitzend"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbB_latzug",
+            name: "Latzug (Hammer Strength MTS Steckgewicht)",
+            muscle: "Lat (+2 Sätze/Woche)",
+            superset: null,
+            alts: ["Latzug (Hammer Strength MTS Steckgewicht)", "Klimmzüge / Überzüge"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 3", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 4", target: "8–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbB_lat_raise",
+            name: "Seitheben Kurzhantel",
+            muscle: "Seitl. Schulter",
+            superset: "SS2 (mit Reverse Flys)",
+            alts: ["Seitheben (Kurzhanteln)", "Seitheben (Maschine)"],
+            sets: [
+              { label: "Satz 1", target: "10–15 Wdh.", rir: "1 RIR" },
+              { label: "Satz 2", target: "10–15 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 3", target: "10–15 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbB_rev_flys",
+            name: "Reverse Flys",
+            muscle: "Hintere Schulter / Upper Back",
+            superset: "SS2 (mit Seitheben)",
+            alts: ["Reverse Flys (Maschine / Kabel)", "Face Pulls / Vorgebeugtes Seitheben"],
+            sets: [
+              { label: "Satz 1", target: "12–15 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "12–15 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 3", target: "12–15 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbB_triceps",
+            name: "Trizeps über Kopf (Kabelzug)",
+            muscle: "Trizeps",
+            superset: null,
+            alts: ["Trizeps über Kopf (Kabelzug)", "Trizepsdrücken Seil / French Press"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          }
+        ]
+      },
+
+      C: {
+        badge: "Einheit C · Woche 3/3",
+        title: "Beinpresse, Rudern, Schulter & Waden",
+        warmup: [
+          { id: "wu_ankle", label: "Weighted Ankle Stretch (2×30s pro Seite)" },
+          { id: "wu_hip", label: "Hip Shift & gezielte Aufwärmsätze (ohne Muskelversagen)" }
+        ],
+        exercises: [
+          {
+            id: "fbC_legpress",
+            name: "Beinpresse",
+            muscle: "Quads",
+            superset: null,
+            alts: ["Beinpresse (Maschine)", "Pendulum Squat"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 3", target: "8–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_row",
+            name: "Rudern / High Row (Hammer Strength MTS Steckgewicht)",
+            muscle: "Upper Back / Lat",
+            superset: null,
+            alts: ["Rudern / High Row (Hammer Strength MTS Steckgewicht)", "Kabelrudern / Brustgestütztes Rudern"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 3", target: "8–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_legext",
+            name: "Beinstrecker",
+            muscle: "Quads",
+            superset: null,
+            alts: ["Beinstrecker (Maschine)", "Sissy Squat / Split Squat"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_legcurl",
+            name: "Beinbeuger (stehend)",
+            muscle: "Hamstrings",
+            superset: null,
+            alts: ["Beinbeuger (stehend)", "Beinbeuger liegend/sitzend"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_lat_raise",
+            name: "Seitheben Kurzhantel",
+            muscle: "Seitl. Schulter",
+            superset: "SS3 (mit Waden)",
+            alts: ["Seitheben (Kurzhanteln)", "Seitheben (Maschine)"],
+            sets: [
+              { label: "Satz 1", target: "10–15 Wdh.", rir: "1 RIR" },
+              { label: "Satz 2", target: "10–15 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 3", target: "10–15 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbC_calves",
+            name: "Wadenheben Beinpresse (Knie angewinkelt)",
+            muscle: "Waden (Soleus)",
+            superset: "SS3 (mit Schulter)",
+            alts: ["Wadenheben Beinpresse (Knie angewinkelt)", "Wadenheben sitzend (Maschine)"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "1–2 RIR" },
+              { label: "Satz 3", target: "8–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          }
+        ]
+      }
+    };
+
+    /**
+     * =========================================================================
+     * STATE MANAGEMENT (localStorage)
+     * =========================================================================
+     */
+    const STORAGE_KEY = "fb3x_vtaper_tracker_v2";
+
+    let appState = {
+      activeDay: "A",
+      autoTimerEnabled: true,
+      selectedAlts: {},
+      customAltNames: {},
+      warmupsDone: {},
+      currentDraft: {},
+      lastSession: {},
+      history: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.error("Fehler beim Laden des localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error("Fehler beim Speichern:", e);
+        showToast("Speicher voll!", true);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * AUTOMATED 2:30 (150s) REST TIMER + WEB AUDIO BEEP
+     * =========================================================================
+     */
+    const DEFAULT_REST_SECONDS = 150;
+    let timerRemaining = DEFAULT_REST_SECONDS;
+    let timerTotal = DEFAULT_REST_SECONDS;
+    let timerRunning = false;
+    let timerInterval = null;
+    let audioCtx = null;
+
+    function playTimerBeep() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        [0, 0.22].forEach((offset, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(idx === 0 ? 880 : 1174.66, now + offset);
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.25, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.22);
+        });
+      } catch (e) {}
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timer-display");
+      const progress = document.getElementById("timer-progress");
+      const badge = document.getElementById("timer-status-badge");
+      const playBtn = document.getElementById("timer-play-btn");
+      const bar = document.getElementById("timer-bar");
+
+      display.textContent = formatTime(timerRemaining);
+      const pct = timerTotal > 0 ? Math.min(100, Math.max(0, (timerRemaining / timerTotal) * 100)) : 0;
+      progress.style.width = `${pct}%`;
+
+      if (timerRunning) {
+        bar.classList.add("timer-active-glow");
+        display.classList.remove("text-amber-400");
+        display.classList.add("text-emerald-400");
+        badge.textContent = "Läuft";
+        badge.className = "text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400";
+        playBtn.innerHTML = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>`;
+      } else {
+        bar.classList.remove("timer-active-glow");
+        display.classList.remove("text-emerald-400");
+        display.classList.add(timerRemaining === 0 ? "text-amber-400" : "text-white");
+        badge.textContent = timerRemaining === 0 ? "Fertig!" : "Pause";
+        badge.className = timerRemaining === 0
+          ? "text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400"
+          : "text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400";
+        playBtn.innerHTML = `<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+      }
+    }
+
+    function startRestTimer(seconds = DEFAULT_REST_SECONDS, force = false) {
+      if (!force && !appState.autoTimerEnabled) return;
+      if (!audioCtx) {
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+      }
+
+      clearInterval(timerInterval);
+      timerTotal = seconds;
+      timerRemaining = seconds;
+      timerRunning = true;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (timerRemaining > 0) {
+          timerRemaining--;
+          updateTimerUI();
+          if (timerRemaining === 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            updateTimerUI();
+            playTimerBeep();
+            showToast("2:30 Pause vorbei – nächster Satz!");
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        updateTimerUI();
+      } else {
+        if (timerRemaining <= 0) {
+          startRestTimer(DEFAULT_REST_SECONDS, true);
+          return;
+        }
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            updateTimerUI();
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerRunning = false;
+              updateTimerUI();
+              playTimerBeep();
+              showToast("2:30 Pause vorbei – nächster Satz!");
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function adjustTimer(deltaSec) {
+      timerRemaining = Math.max(0, timerRemaining + deltaSec);
+      if (timerRemaining > timerTotal) timerTotal = timerRemaining;
+      updateTimerUI();
+    }
+
+    function toggleAutoTimer() {
+      appState.autoTimerEnabled = !appState.autoTimerEnabled;
+      saveState();
+      renderAutoTimerToggle();
+      showToast(appState.autoTimerEnabled ? "Auto-Timer (2:30) aktiviert" : "Auto-Timer deaktiviert");
+    }
+
+    function renderAutoTimerToggle() {
+      const btn = document.getElementById("auto-timer-toggle");
+      const label = document.getElementById("auto-timer-label");
+      if (appState.autoTimerEnabled) {
+        btn.className = "px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all bg-emerald-500/15 border-emerald-500/40 text-emerald-300";
+        label.textContent = "Auto 2:30";
+      } else {
+        btn.className = "px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all bg-zinc-900 border-zinc-800 text-zinc-400";
+        label.textContent = "Auto Aus";
+      }
+    }
+
+    /**
+     * =========================================================================
+     * TOAST & MODALS
+     * =========================================================================
+     */
+    let toastTimeout = null;
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      const toastIcon = document.getElementById("toast-icon");
+
+      toastMsg.textContent = msg;
+      toastIcon.className = `w-2 h-2 rounded-full ${isError ? "bg-red-400" : "bg-emerald-400"}`;
+
+      toast.classList.remove("opacity-0", "-translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "-translate-y-2");
+      }, 2400);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+      if (id === "history-modal") renderHistory();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    /**
+     * =========================================================================
+     * RENDERING WORKOUT PLAN & INTERACTIONS
+     * =========================================================================
+     */
+    function getAltNames(ex) {
+      return appState.customAltNames[ex.id] || ex.alts;
+    }
+
+    function getSelectedAltIdx(exId) {
+      return appState.selectedAlts[exId] === 1 ? 1 : 0;
+    }
+
+    function getSetKey(exId, altIdx, setIdx) {
+      return `${exId}_alt${altIdx}_s${setIdx}`;
+    }
+
+    function getLastSessionKey(exId, altIdx) {
+      return `${exId}_alt${altIdx}`;
+    }
+
+    function selectDay(day) {
+      appState.activeDay = day;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAlt(exId, altIdx) {
+      appState.selectedAlts[exId] = altIdx;
+      saveState();
+      renderExercises();
+      updateSessionProgress();
+    }
+
+    let renamingExId = null;
+    function openRenameModal(exId) {
+      const dayPlan = WORKOUT_PLAN[appState.activeDay];
+      const ex = dayPlan.exercises.find(e => e.id === exId);
+      if (!ex) return;
+      renamingExId = exId;
+      const names = getAltNames(ex);
+      document.getElementById("rename-alt-0").value = names[0] || "";
+      document.getElementById("rename-alt-1").value = names[1] || "";
+      openModal("rename-modal");
+    }
+
+    function saveRenamedAlts() {
+      if (!renamingExId) return;
+      const a0 = document.getElementById("rename-alt-0").value.trim();
+      const a1 = document.getElementById("rename-alt-1").value.trim();
+      const dayPlan = WORKOUT_PLAN[appState.activeDay];
+      const ex = dayPlan.exercises.find(e => e.id === renamingExId);
+      appState.customAltNames[renamingExId] = [
+        a0 || ex.alts[0],
+        a1 || ex.alts[1]
+      ];
+      saveState();
+      closeModal("rename-modal");
+      renderExercises();
+      showToast("Alternativen gespeichert");
+    }
+
+    function toggleWarmup(wuId) {
+      const key = `${appState.activeDay}_${wuId}`;
+      appState.warmupsDone[key] = !appState.warmupsDone[key];
+      saveState();
+      renderWarmup();
+    }
+
+    function handleSetInput(exId, altIdx, setIdx, field, value) {
+      const key = getSetKey(exId, altIdx, setIdx);
+      if (!appState.currentDraft[key]) {
+        appState.currentDraft[key] = { weight: "", reps: "", done: false };
+      }
+      appState.currentDraft[key][field] = value;
+
+      if (String(value).trim() !== "" && !appState.currentDraft[key].done) {
+        appState.currentDraft[key].done = true;
+        const cb = document.getElementById(`cb_${key}`);
+        if (cb) cb.checked = true;
+        updateSessionProgress();
+        startRestTimer(DEFAULT_REST_SECONDS, false);
+      }
+      saveState();
+    }
+
+    function toggleSetDone(exId, altIdx, setIdx) {
+      const key = getSetKey(exId, altIdx, setIdx);
+      if (!appState.currentDraft[key]) {
+        appState.currentDraft[key] = { weight: "", reps: "", done: false };
+      }
+      const nextDone = !appState.currentDraft[key].done;
+      appState.currentDraft[key].done = nextDone;
+      saveState();
+      updateSessionProgress();
+
+      if (nextDone) {
+        startRestTimer(DEFAULT_REST_SECONDS, false);
+      }
+    }
+
+    function updateSessionProgress() {
+      const dayPlan = WORKOUT_PLAN[appState.activeDay];
+      let totalSets = 0;
+      let doneSets = 0;
+
+      dayPlan.exercises.forEach(ex => {
+        const altIdx = getSelectedAltIdx(ex.id);
+        ex.sets.forEach((_, sIdx) => {
+          totalSets++;
+          const key = getSetKey(ex.id, altIdx, sIdx);
+          if (appState.currentDraft[key]?.done) doneSets++;
+        });
+      });
+
+      document.getElementById("sets-counter").textContent = `${doneSets} / ${totalSets} Sätze`;
+      const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+      document.getElementById("session-progress-bar").style.width = `${pct}%`;
+    }
+
+    function renderTabs() {
+      ["A", "B", "C"].forEach(d => {
+        const tab = document.getElementById(`tab-${d}`);
+        if (d === appState.activeDay) {
+          tab.className = "day-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-950/40";
+        } else {
+          tab.className = "day-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-zinc-400 hover:text-zinc-200";
+        }
+      });
+
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      document.getElementById("day-badge").textContent = plan.badge;
+      document.getElementById("day-title").textContent = plan.title;
+    }
+
+    function renderWarmup() {
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      const container = document.getElementById("warmup-container");
+      container.innerHTML = plan.warmup.map(wu => {
+        const key = `${appState.activeDay}_${wu.id}`;
+        const checked = !!appState.warmupsDone[key];
+        return `
+          <button onclick="toggleWarmup('${wu.id}')" type="button"
+            class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition ${
+              checked
+                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-200"
+                : "bg-zinc-950/70 border-zinc-800/80 text-zinc-300 hover:border-zinc-700"
+            }">
+            <span class="w-4 h-4 rounded flex items-center justify-center border ${
+              checked ? "bg-emerald-500 border-emerald-500 text-zinc-950" : "border-zinc-600"
+            }">
+              ${checked ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ""}
+            </span>
+            <span class="text-xs font-medium ${checked ? "line-through opacity-75" : ""}">${wu.label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderExercises() {
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      const container = document.getElementById("exercises-container");
+
+      container.innerHTML = plan.exercises.map((ex, exIndex) => {
+        const altIdx = getSelectedAltIdx(ex.id);
+        const altNames = getAltNames(ex);
+        const activeAltName = altNames[altIdx];
+        const lastKey = getLastSessionKey(ex.id, altIdx);
+        const lastData = appState.lastSession[lastKey];
+
+        const setsHtml = ex.sets.map((s, sIdx) => {
+          const key = getSetKey(ex.id, altIdx, sIdx);
+          const draft = appState.currentDraft[key] || { weight: "", reps: "", done: false };
+          const prevSet = lastData?.sets?.[sIdx];
+          const prevText = prevSet && (prevSet.weight || prevSet.reps)
+            ? `${prevSet.weight || "–"}kg × ${prevSet.reps || "–"}`
+            : "–";
+
+          return `
+            <div class="grid grid-cols-12 items-center gap-2 py-2 px-2.5 rounded-xl ${
+              draft.done ? "bg-emerald-950/20 border border-emerald-500/20" : "bg-zinc-950/60 border border-zinc-800/60"
+            } transition-colors">
+              <!-- Set Label & Target -->
+              <div class="col-span-4 min-w-0">
+                <div class="text-xs font-bold text-zinc-200 truncate">${s.label}</div>
+                <div class="text-[10px] font-mono text-zinc-400">${s.target} · <span class="text-amber-400/90">${s.rir}</span></div>
+              </div>
+
+              <!-- Last Session Reference -->
+              <div class="col-span-3 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-500">Letztes Mal</div>
+                <div class="font-mono text-[11px] font-semibold text-zinc-400 truncate">${prevText}</div>
+              </div>
+
+              <!-- Weight & Reps Inputs -->
+              <div class="col-span-4 flex items-center gap-1.5">
+                <div class="relative flex-1">
+                  <input type="number" inputmode="decimal" step="0.5" placeholder="kg"
+                    value="${draft.weight}"
+                    oninput="handleSetInput('${ex.id}', ${altIdx}, ${sIdx}, 'weight', this.value)"
+                    class="w-full py-2 px-1.5 rounded-lg bg-zinc-900 border border-zinc-700/80 focus:border-emerald-500 focus:outline-none font-mono text-xs font-bold text-white text-center" />
+                </div>
+                <span class="text-zinc-600 text-xs font-bold">×</span>
+                <div class="relative flex-1">
+                  <input type="number" inputmode="numeric" step="1" placeholder="Wdh"
+                    value="${draft.reps}"
+                    oninput="handleSetInput('${ex.id}', ${altIdx}, ${sIdx}, 'reps', this.value)"
+                    class="w-full py-2 px-1.5 rounded-lg bg-zinc-900 border border-zinc-700/80 focus:border-emerald-500 focus:outline-none font-mono text-xs font-bold text-white text-center" />
+                </div>
+              </div>
+
+              <!-- Done Checkbox -->
+              <div class="col-span-1 flex justify-end">
+                <input id="cb_${key}" type="checkbox" ${draft.done ? "checked" : ""}
+                  onchange="toggleSetDone('${ex.id}', ${altIdx}, ${sIdx})"
+                  class="w-5 h-5 rounded-md accent-emerald-500 bg-zinc-900 border-zinc-700 cursor-pointer" />
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="p-4 rounded-2xl bg-zinc-900/75 border border-zinc-800/90 shadow-sm space-y-3">
+            <!-- Exercise Header -->
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="font-mono text-[11px] font-bold text-zinc-500">#0${exIndex + 1}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${ex.muscle}</span>
+                  ${ex.superset ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">${ex.superset}</span>` : ""}
+                </div>
+                <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug">${activeAltName}</h3>
+              </div>
+
+              <button onclick="openRenameModal('${ex.id}')" title="Alternativen umbenennen"
+                class="p-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 transition shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Alternative Switcher Pills -->
+            <div class="flex items-center gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800/80">
+              <button onclick="selectAlt('${ex.id}', 0)" type="button"
+                class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold truncate transition ${
+                  altIdx === 0 ? "bg-zinc-800 text-emerald-400 shadow-sm" : "text-zinc-400 hover:text-zinc-200"
+                }">
+                Alt 1: ${altNames[0]}
+              </button>
+              <button onclick="selectAlt('${ex.id}', 1)" type="button"
+                class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold truncate transition ${
+                  altIdx === 1 ? "bg-zinc-800 text-emerald-400 shadow-sm" : "text-zinc-400 hover:text-zinc-200"
+                }">
+                Alt 2: ${altNames[1]}
+              </button>
+            </div>
+
+            <!-- Sets List -->
+            <div class="space-y-2">
+              ${setsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =========================================================================
+     * FINISH WORKOUT, RESET, EXPORT / IMPORT & HISTORY
+     * =========================================================================
+     */
+    function finishWorkout() {
+      const day = appState.activeDay;
+      const plan = WORKOUT_PLAN[day];
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const timeStr = now.toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" });
+
+      const sessionSummary = {
+        id: Date.now(),
+        day,
+        title: plan.title,
+        date: `${dateStr} · ${timeStr}`,
+        exercises: []
+      };
+
+      let loggedAnySet = false;
+
+      plan.exercises.forEach(ex => {
+        const altIdx = getSelectedAltIdx(ex.id);
+        const altName = getAltNames(ex)[altIdx];
+        const lastKey = getLastSessionKey(ex.id, altIdx);
+        const recordedSets = [];
+
+        ex.sets.forEach((s, sIdx) => {
+          const key = getSetKey(ex.id, altIdx, sIdx);
+          const draft = appState.currentDraft[key] || { weight: "", reps: "", done: false };
+          if (draft.weight !== "" || draft.reps !== "" || draft.done) {
+            loggedAnySet = true;
+          }
+          recordedSets.push({
+            label: s.label,
+            weight: draft.weight,
+            reps: draft.reps,
+            done: draft.done
+          });
+        });
+
+        appState.lastSession[lastKey] = {
+          date: dateStr,
+          sets: recordedSets
+        };
+
+        sessionSummary.exercises.push({
+          name: altName,
+          muscle: ex.muscle,
+          sets: recordedSets
+        });
+      });
+
+      if (!loggedAnySet) {
+        showToast("Keine Werte eingetragen!", true);
+        return;
+      }
+
+      appState.history.unshift(sessionSummary);
+      if (appState.history.length > 60) appState.history.pop();
+
+      plan.exercises.forEach(ex => {
+        const altIdx = getSelectedAltIdx(ex.id);
+        ex.sets.forEach((_, sIdx) => {
+          delete appState.currentDraft[getSetKey(ex.id, altIdx, sIdx)];
+        });
+      });
+      plan.warmup.forEach(wu => {
+        delete appState.warmupsDone[`${day}_${wu.id}`];
+      });
+
+      saveState();
+      renderAll();
+      showToast(`Fullbody ${day} gespeichert! Nächste Session hat neue „Letztes Mal“-Werte.`);
+    }
+
+    function resetCurrentInputs() {
+      const day = appState.activeDay;
+      const plan = WORKOUT_PLAN[day];
+      plan.exercises.forEach(ex => {
+        const altIdx = getSelectedAltIdx(ex.id);
+        ex.sets.forEach((_, sIdx) => {
+          delete appState.currentDraft[getSetKey(ex.id, altIdx, sIdx)];
+        });
+      });
+      plan.warmup.forEach(wu => {
+        delete appState.warmupsDone[`${day}_${wu.id}`];
+      });
+      saveState();
+      renderAll();
+      showToast(`Eingaben für Fullbody ${day} geleert`);
+    }
+
+    function copyCurrentDraft() {
+      const day = appState.activeDay;
+      const plan = WORKOUT_PLAN[day];
+      const lines = [`FB3X – Fullbody ${day} (${plan.title})`, "-----------------------------------"];
+
+      plan.exercises.forEach(ex => {
+        const altIdx = getSelectedAltIdx(ex.id);
+        const name = getAltNames(ex)[altIdx];
+        const setParts = ex.sets.map((s, sIdx) => {
+          const d = appState.currentDraft[getSetKey(ex.id, altIdx, sIdx)] || {};
+          return `${s.label}: ${d.weight || "–"}kg × ${d.reps || "–"}`;
+        });
+        lines.push(`• ${name}: ${setParts.join(" | ")}`);
+      });
+
+      const text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Session in Zwischenablage kopiert"));
+      } else {
+        showToast("Kopieren nicht unterstützt", true);
+      }
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("history-list");
+      if (!appState.history.length) {
+        list.innerHTML = `<div class="text-xs text-zinc-500 text-center py-6">Noch keine abgeschlossenen Einheiten gespeichert.</div>`;
+        return;
+      }
+
+      list.innerHTML = appState.history.map(item => {
+        const exSummary = item.exercises.map(e => {
+          const validSets = e.sets
+            .filter(s => s.weight || s.reps)
+            .map(s => `${s.weight || 0}kg×${s.reps || 0}`)
+            .join(", ");
+          return validSets ? `<div class="text-[11px] text-zinc-300"><span class="font-semibold text-zinc-400">${e.name}:</span> ${validSets}</div>` : "";
+        }).filter(Boolean).join("");
+
+        return `
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800/90 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-emerald-400">Fullbody ${item.day} · ${item.title}</span>
+              <span class="text-[11px] font-mono text-zinc-500">${item.date}</span>
+            </div>
+            <div class="space-y-0.5">${exSummary || `<div class="text-[11px] text-zinc-500">Keine Gewichte/Wdh. erfasst</div>`}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportData() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `fb3x-vtaper-backup-${stamp}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON-Backup heruntergeladen");
+    }
+
+    function importData(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === "object") {
+            appState = { ...appState, ...parsed };
+            saveState();
+            renderAll();
+            renderHistory();
+            showToast("Backup erfolgreich importiert!");
+          }
+        } catch (err) {
+          showToast("Ungültige JSON-Datei", true);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function renderAll() {
+      renderAutoTimerToggle();
+      renderTabs();
+      renderWarmup();
+      renderExercises();
+      updateSessionProgress();
+      updateTimerUI();
+    }
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
