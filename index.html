@@ -73,7 +73,7 @@
           </div>
           <div>
             <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">FB3X <span class="text-emerald-400">HYPERTROPHY</span></h1>
-            <p class="text-[11px] text-zinc-400 font-medium">12 Sätze/Woche · Auto-Timer 2:30</p>
+            <p class="text-[11px] text-zinc-400 font-medium">12 Schulter · 8 Waden · Auto-Timer 2:30</p>
           </div>
         </div>
 
@@ -297,7 +297,7 @@
     const WORKOUT_PLAN = {
       A: {
         badge: "Einheit A · Woche 1/3",
-        title: "Horizontaler Druck/Zug & Quad-Dominanz",
+        title: "Quad-Fokus, Druck/Zug & Schulter/Waden SS1",
         warmup: [
           { id: "wu_ankle", label: "Weighted Ankle Stretch (2×30s pro Seite)" },
           { id: "wu_hip", label: "Hip Shift & 2 Aufwärmsätze (50% / 75%)" }
@@ -305,114 +305,71 @@
         exercises: [
           {
             id: "fbA_1",
-            name: "Flachbankdrücken",
-            muscle: "Brust (4/12)",
-            superset: "Supersatz 1A",
-            alts: ["Langhantel", "Maschine"],
+            name: "Kniebeuge-Variante",
+            muscle: "Quads (2 Sätze)",
+            superset: null,
+            alts: ["Realleader Pendulum Squat", "Beinpresse (Maschine)"],
             sets: [
-              { label: "Top-Set", target: "5–7 Wdh.", rir: "0–1 RIR" },
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "0–1 RIR" },
               { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
             ]
           },
           {
             id: "fbA_2",
-            name: "Hammer Strength MTS High Row",
-            muscle: "Rücken (4/12)",
-            superset: "Supersatz 1B",
-            alts: ["Steckgewicht", "Latzug breit"],
+            name: "Flach- oder Schrägbankdrücken",
+            muscle: "Brust (2 Sätze)",
+            superset: null,
+            alts: ["Flachbankdrücken (Langhantel)", "Schrägbankdrücken (Kurzhanteln / Maschine)"],
             sets: [
               { label: "Top-Set", target: "6–8 Wdh.", rir: "0–1 RIR" },
-              { label: "Back-off", target: "9–11 Wdh.", rir: "1–2 RIR" }
-            ]
-          },
-          {
-            id: "fbA_3",
-            name: "Pendulum Squat / Beinpresse",
-            muscle: "Quads (2/8+)",
-            superset: null,
-            alts: ["Realleader Pendulum Squat", "Beinpresse"],
-            sets: [
-              { label: "Top-Set", target: "6–8 Wdh.", rir: "1 RIR" },
               { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
             ]
           },
           {
-            id: "fbA_4",
-            name: "Beinbeuger",
-            muscle: "Hamstrings (2/6+)",
+            id: "fbA_3",
+            name: "Vertikaler Zug",
+            muscle: "Rücken / Lat (2 Sätze)",
             superset: null,
-            alts: ["Liegend", "Sitzend"],
+            alts: ["Latzug (Breiter Griff)", "Klimmzüge (Gewicht / Körpergewicht)"],
             sets: [
-              { label: "Top-Set", target: "8–10 Wdh.", rir: "0–1 RIR" },
-              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "8–11 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbA_4",
+            name: "Hintere Kette / Beinbeuger",
+            muscle: "Hamstrings / Glutes (2 Sätze)",
+            superset: null,
+            alts: ["Rumänisches Kreuzheben (RDL)", "Beinbeuger liegend/sitzend"],
+            sets: [
+              { label: "Top-Set", target: "6–10 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "8–12 Wdh.", rir: "1–2 RIR" }
             ]
           },
           {
             id: "fbA_5",
-            name: "Schrägbankdrücken",
-            muscle: "Obere Brust (4/12)",
-            superset: null,
-            alts: ["Kurzhantel", "MTS Incline"],
-            sets: [
-              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
-              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
-            ]
-          },
-          {
-            id: "fbA_6",
-            name: "Kabelrudern sitzend",
-            muscle: "Upper Back (4/12)",
-            superset: null,
-            alts: ["Breit", "Neutral"],
-            sets: [
-              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
-              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
-            ]
-          },
-          {
-            id: "fbA_7",
-            name: "Seitheben",
-            muscle: "Seitl. Schulter (4/10+)",
-            superset: null,
-            alts: ["Kurzhantel", "Maschine"],
+            name: "Seitliche Schulter",
+            muscle: "Seitl. Schulter (4/12 Woche)",
+            superset: "SS1 (mit Waden)",
+            alts: ["Seitheben (Kurzhanteln)", "Seitheben (Kabelzug / Maschine)"],
             sets: [
               { label: "Satz 1", target: "10–14 Wdh.", rir: "1 RIR" },
               { label: "Satz 2", target: "10–14 Wdh.", rir: "1 RIR" },
               { label: "Satz 3", target: "10–14 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 4", target: "10–14 Wdh.", rir: "0 RIR / Drop" }
+              { label: "Satz 4", target: "10–14 Wdh.", rir: "0–1 RIR" }
             ]
           },
           {
-            id: "fbA_8",
-            name: "Bizeps Curls",
-            muscle: "Bizeps (2/6 direkt)",
-            superset: "Arm-Kombi A",
-            alts: ["SZ-Curls", "Schrägbank-Curls"],
+            id: "fbA_6",
+            name: "Waden",
+            muscle: "Waden (3/8 Woche)",
+            superset: "SS1 (mit Schulter)",
+            alts: ["Wadenheben stehend (Maschine)", "Wadenheben sitzend (Maschine)"],
             sets: [
               { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
-            ]
-          },
-          {
-            id: "fbA_9",
-            name: "Trizepsdrücken am Kabel",
-            muscle: "Trizeps (2/6 direkt)",
-            superset: "Arm-Kombi B",
-            alts: ["Stange", "Seil"],
-            sets: [
-              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
-            ]
-          },
-          {
-            id: "fbA_10",
-            name: "Wadenheben",
-            muscle: "Waden",
-            superset: "Arm-Kombi C",
-            alts: ["Stehend Maschine", "Beinpresse"],
-            sets: [
-              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 3", target: "10–15 Wdh.", rir: "0–1 RIR" }
             ]
           }
         ]
@@ -420,7 +377,7 @@
 
       B: {
         badge: "Einheit B · Woche 2/3",
-        title: "Vertikaler Zug/Druck & Hip-Hinge",
+        title: "Hip-Hinge, Zug/Druck & Schulter/Waden SS2",
         warmup: [
           { id: "wu_ankle", label: "Weighted Ankle Stretch & Schulter-Mobilität" },
           { id: "wu_hip", label: "Hip Shift & 2 Aufwärmsätze (50% / 75%)" }
@@ -428,112 +385,71 @@
         exercises: [
           {
             id: "fbB_1",
-            name: "Klimmzüge / Latzug",
-            muscle: "Latissimus (8/12)",
+            name: "Hintere Kette Hauptlift",
+            muscle: "Hamstrings / Glutes (2 Sätze)",
             superset: null,
-            alts: ["Klimmzüge Zusatzgewicht", "Latzug breit"],
-            sets: [
-              { label: "Top-Set", target: "5–7 Wdh.", rir: "0–1 RIR" },
-              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
-            ]
-          },
-          {
-            id: "fbB_2",
-            name: "Schulterdrücken",
-            muscle: "Vord. Schulter / Obere Brust",
-            superset: null,
-            alts: ["Hammer Strength MTS", "Kurzhantel"],
+            alts: ["Rumänisches Kreuzheben (RDL)", "Kreuzheben / Trap Bar"],
             sets: [
               { label: "Top-Set", target: "6–8 Wdh.", rir: "0–1 RIR" },
               { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
             ]
           },
           {
-            id: "fbB_3",
-            name: "Rumänisches Kreuzheben (RDL)",
-            muscle: "Hamstrings / Glutes (4/6+)",
+            id: "fbB_2",
+            name: "Horizontales Rudern",
+            muscle: "Rücken / Upper Back (2 Sätze)",
             superset: null,
-            alts: ["Langhantel", "Kurzhantel"],
+            alts: ["Rudern (Maschine / Steckgewicht)", "Kabelrudern (Enger Griff)"],
             sets: [
-              { label: "Top-Set", target: "6–8 Wdh.", rir: "1 RIR" },
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "8–11 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbB_3",
+            name: "Schrägdrücken / Brust",
+            muscle: "Obere Brust / Brust (2 Sätze)",
+            superset: null,
+            alts: ["Schrägbankdrücken (Maschine / Hammer Strength)", "Dips (Brust-Fokus)"],
+            sets: [
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "0–1 RIR" },
               { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
             ]
           },
           {
             id: "fbB_4",
-            name: "Beinstrecker",
-            muscle: "Quads (4/8+)",
+            name: "Quads / Unilateral",
+            muscle: "Quads (2 Sätze)",
             superset: null,
-            alts: ["Leg Extension Maschine", "Sissy Squat"],
+            alts: ["Beinstrecker (Maschine)", "Bulgarian Split Squat / Beinpresse"],
             sets: [
-              { label: "Top-Set", target: "10–12 Wdh.", rir: "0–1 RIR" },
-              { label: "Back-off", target: "12–15 Wdh.", rir: "0–1 RIR" }
+              { label: "Top-Set", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "10–15 Wdh.", rir: "0–1 RIR" }
             ]
           },
           {
             id: "fbB_5",
-            name: "Chest Press",
-            muscle: "Brust (6/12)",
-            superset: null,
-            alts: ["Maschine flach", "Leicht geneigt"],
+            name: "Seitliche Schulter",
+            muscle: "Seitl. Schulter (8/12 Woche)",
+            superset: "SS2 (mit Waden)",
+            alts: ["Seitheben (Kurzhanteln)", "Seitheben (Maschine)"],
             sets: [
-              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
-              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+              { label: "Satz 1", target: "10–14 Wdh.", rir: "1 RIR" },
+              { label: "Satz 2", target: "10–14 Wdh.", rir: "1 RIR" },
+              { label: "Satz 3", target: "10–14 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 4", target: "10–14 Wdh.", rir: "0–1 RIR" }
             ]
           },
           {
             id: "fbB_6",
-            name: "Rudern (schwer)",
-            muscle: "Upper Back (8/12)",
-            superset: null,
-            alts: ["T-Bar Row", "Brustgestütztes Rudern"],
-            sets: [
-              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
-              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
-            ]
-          },
-          {
-            id: "fbB_7",
-            name: "Seitheben",
-            muscle: "Seitl. Schulter (6/10+)",
-            superset: null,
-            alts: ["Kurzhantel", "Kabel"],
-            sets: [
-              { label: "Satz 1", target: "10–14 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "10–14 Wdh.", rir: "0–1 RIR" }
-            ]
-          },
-          {
-            id: "fbB_8",
-            name: "Hammer Curls",
-            muscle: "Bizeps / Brachialis (4/6)",
-            superset: "Arm-Kombi A",
-            alts: ["Kurzhantel", "Seil am Kabel"],
-            sets: [
-              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
-            ]
-          },
-          {
-            id: "fbB_9",
-            name: "Overhead Trizeps-Extension",
-            muscle: "Trizeps langer Kopf (4/6)",
-            superset: "Arm-Kombi B",
-            alts: ["Kabel", "Kurzhantel"],
-            sets: [
-              { label: "Satz 1", target: "10–12 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "10–12 Wdh.", rir: "0–1 RIR" }
-            ]
-          },
-          {
-            id: "fbB_10",
-            name: "Wadenheben",
-            muscle: "Waden",
-            superset: "Arm-Kombi C",
-            alts: ["Sitzend", "An der Beinpresse"],
+            name: "Waden",
+            muscle: "Waden (6/8 Woche)",
+            superset: "SS2 (mit Schulter)",
+            alts: ["Wadenheben sitzend (Maschine)", "Wadenheben stehend (Maschine)"],
             sets: [
               { label: "Satz 1", target: "10–15 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "10–15 Wdh.", rir: "0–1 RIR" }
+              { label: "Satz 2", target: "10–15 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 3", target: "10–15 Wdh.", rir: "0–1 RIR" }
             ]
           }
         ]
@@ -541,7 +457,7 @@
 
       C: {
         badge: "Einheit C · Woche 3/3",
-        title: "Hypertrophie-Volumen & Gelenkschonung",
+        title: "Kompakt-Fullbody & Schulter/Waden SS3",
         warmup: [
           { id: "wu_ankle", label: "Weighted Ankle Stretch (2×30s pro Seite)" },
           { id: "wu_hip", label: "Hip Shift & 2 Aufwärmsätze (50% / 75%)" }
@@ -549,10 +465,10 @@
         exercises: [
           {
             id: "fbC_1",
-            name: "Schrägbankdrücken",
-            muscle: "Brust (8/12)",
+            name: "Quads / Beinpresse",
+            muscle: "Quads (2 Sätze)",
             superset: null,
-            alts: ["Multipresse", "Maschine"],
+            alts: ["Beinpresse (45° / Maschine)", "Realleader Pendulum Squat"],
             sets: [
               { label: "Top-Set", target: "6–8 Wdh.", rir: "1 RIR" },
               { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
@@ -560,10 +476,10 @@
           },
           {
             id: "fbC_2",
-            name: "Latzug",
-            muscle: "Latissimus (10/12)",
+            name: "Brustdrücken",
+            muscle: "Brust (2 Sätze)",
             superset: null,
-            alts: ["Enger Parallelgriff", "Untergriff"],
+            alts: ["Brustdrücken (Maschine)", "Kurzhantel-Flachbankdrücken"],
             sets: [
               { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
               { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
@@ -571,79 +487,48 @@
           },
           {
             id: "fbC_3",
-            name: "Kniebeuge-Variante",
-            muscle: "Quads (6/8+)",
+            name: "Rücken / Zug",
+            muscle: "Rücken (2 Sätze)",
             superset: null,
-            alts: ["Hack Squat", "Langhantel Kniebeuge"],
+            alts: ["Rudern / High Row (Maschine)", "Latzug / Klimmzüge"],
             sets: [
-              { label: "Top-Set", target: "6–8 Wdh.", rir: "1 RIR" },
-              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
-            ]
-          },
-          {
-            id: "fbC_4",
-            name: "Beinbeuger sitzend",
-            muscle: "Hamstrings (6/6+)",
-            superset: null,
-            alts: ["Sitzend", "Liegend"],
-            sets: [
-              { label: "Top-Set", target: "8–10 Wdh.", rir: "0–1 RIR" },
+              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
               { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
             ]
           },
           {
-            id: "fbC_5",
-            name: "Brust-Isolation",
-            muscle: "Brust (10–12/12)",
+            id: "fbC_4",
+            name: "Beinbeuger",
+            muscle: "Hamstrings / Glutes (2 Sätze)",
             superset: null,
-            alts: ["Butterfly", "Cable Flys"],
+            alts: ["Beinbeuger sitzend/liegend", "Hip Thrust / Glute Bridge"],
             sets: [
-              { label: "Satz 1", target: "10–14 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "10–14 Wdh.", rir: "0–1 RIR" }
+              { label: "Top-Set", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "10–14 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_5",
+            name: "Seitliche Schulter",
+            muscle: "Seitl. Schulter (12/12 Woche)",
+            superset: "SS3 (mit Waden)",
+            alts: ["Seitheben (Kurzhanteln)", "Seitheben (Kabelzug)"],
+            sets: [
+              { label: "Satz 1", target: "10–14 Wdh.", rir: "1 RIR" },
+              { label: "Satz 2", target: "10–14 Wdh.", rir: "1 RIR" },
+              { label: "Satz 3", target: "10–14 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 4", target: "10–14 Wdh.", rir: "0–1 RIR" }
             ]
           },
           {
             id: "fbC_6",
-            name: "Hintere Schulter / Upper Back",
-            muscle: "Rücken & Rear Delt (12/12)",
-            superset: null,
-            alts: ["Reverse Butterfly", "Face Pulls"],
+            name: "Waden",
+            muscle: "Waden (8/8 Woche)",
+            superset: "SS3 (mit Schulter)",
+            alts: ["Wadenheben stehend (Maschine)", "Wadenheben sitzend (Maschine)"],
             sets: [
-              { label: "Satz 1", target: "12–15 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "12–15 Wdh.", rir: "0–1 RIR" }
-            ]
-          },
-          {
-            id: "fbC_7",
-            name: "Beinstrecker / Ausfallschritte",
-            muscle: "Quads (8/8+)",
-            superset: null,
-            alts: ["Leg Extension", "Ausfallschritte"],
-            sets: [
-              { label: "Satz 1", target: "10–14 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "10–14 Wdh.", rir: "0–1 RIR" }
-            ]
-          },
-          {
-            id: "fbC_8",
-            name: "Bizeps Isolation",
-            muscle: "Bizeps (6/6 direkt)",
-            superset: "Supersatz Arme A",
-            alts: ["Preacher Curls Maschine", "SZ-Preacher Curls"],
-            sets: [
-              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
-            ]
-          },
-          {
-            id: "fbC_9",
-            name: "Trizeps",
-            muscle: "Trizeps (6/6 direkt)",
-            superset: "Supersatz Arme B",
-            alts: ["Dips Maschine", "French Press"],
-            sets: [
-              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
-              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
+              { label: "Satz 1", target: "10–15 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "10–15 Wdh.", rir: "0–1 RIR" }
             ]
           }
         ]
