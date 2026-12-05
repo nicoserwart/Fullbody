@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FB3X // Progressive Overload Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar & Mobile Optimizations */
+    body {
+      background-color: #09090b; /* zinc-950 */
+      color: #f4f4f5; /* zinc-100 */
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    .glass-bar {
+      background: rgba(18, 18, 22, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @keyframes pulse-border {
+      0%, 100% { border-color: rgba(16, 185, 129, 0.4); }
+      50% { border-color: rgba(16, 185, 129, 1); }
+    }
+    .timer-active-glow {
+      animation: pulse-border 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-36 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast / Notification Banner (kein alert!) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-xl bg-zinc-800 border border-zinc-700 shadow-2xl text-sm font-medium text-zinc-100 flex items-center gap-2">
+      <span id="toast-icon" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-msg">Gespeichert</span>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 glass-bar border-b border-zinc-800/80">
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-950/50">
+            <svg class="w-5 h-5 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">FB3X <span class="text-emerald-400">HYPERTROPHY</span></h1>
+            <p class="text-[11px] text-zinc-400 font-medium">12 Sätze/Woche · Auto-Timer 2:30</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Auto-Timer Toggle -->
+          <button id="auto-timer-toggle" onclick="toggleAutoTimer()" title="Auto-Timer bei Eingabe an/aus"
+            class="px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="auto-timer-label">Auto 2:30</span>
+          </button>
+
+          <!-- History & Backup Button -->
+          <button onclick="openModal('history-modal')" title="Verlauf & Backup"
+            class="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Day Switcher Tabs (Fullbody A / B / C) -->
+      <div class="grid grid-cols-3 gap-2 p-1 bg-zinc-900/90 rounded-2xl border border-zinc-800/80">
+        <button onclick="selectDay('A')" id="tab-A" class="day-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          Fullbody A
+        </button>
+        <button onclick="selectDay('B')" id="tab-B" class="day-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          Fullbody B
+        </button>
+        <button onclick="selectDay('C')" id="tab-C" class="day-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          Fullbody C
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- Session Focus & Progress Bar -->
+    <section class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800/80">
+      <div class="flex items-start justify-between gap-2 mb-2.5">
+        <div>
+          <span id="day-badge" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 mb-1">
+            Einheit 1 / 3
+          </span>
+          <h2 id="day-title" class="text-base font-bold text-white">Horizontaler Druck/Zug & Quad-Dominanz</h2>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="sets-counter" class="font-mono text-sm font-bold text-emerald-400">0 / 22 Sätze</div>
+          <div class="text-[11px] text-zinc-500">abgehakt</div>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+        <div id="session-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Warm-up Checklist -->
+    <section class="p-3.5 rounded-2xl bg-zinc-900/50 border border-zinc-800/70">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+          </svg>
+          Warm-up (5 Min.)
+        </span>
+        <span class="text-[11px] text-zinc-500">Mobilität & Aktivierung</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="warmup-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Exercises Container -->
+    <div id="exercises-container" class="space-y-4">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Finish Workout Section -->
+    <section class="pt-2 pb-6 space-y-3">
+      <button onclick="finishWorkout()"
+        class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.99] text-zinc-950 font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-950/40 transition-all flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Workout abschliessen & als „Letztes Mal“ speichern
+      </button>
+
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="copyCurrentDraft()"
+          class="flex-1 py-2.5 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+          </svg>
+          Session als Text kopieren
+        </button>
+        <button onclick="resetCurrentInputs()"
+          class="py-2.5 px-3.5 rounded-xl bg-zinc-900 hover:bg-red-950/40 border border-zinc-800 hover:border-red-900/50 text-zinc-400 hover:text-red-300 text-xs font-semibold transition">
+          Felder leeren
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom 2:30 Rest Timer Bar -->
+  <div id="timer-bar" class="fixed bottom-0 inset-x-0 z-40 glass-bar border-t border-zinc-800 shadow-2xl transition-all">
+    <!-- Timer Progress Line -->
+    <div class="w-full h-1 bg-zinc-800">
+      <div id="timer-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Time Display -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleTimerPause()" id="timer-play-btn"
+          class="w-11 h-11 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 flex items-center justify-center transition active:scale-95">
+          <!-- Icon injected by JS -->
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="timer-display" class="font-mono text-2xl font-extrabold tracking-tight text-white">02:30</span>
+            <span id="timer-status-badge" class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">Bereit</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 leading-none mt-0.5">Satzpause (startet bei Eingabe)</p>
+        </div>
+      </div>
+
+      <!-- Quick Controls -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="adjustTimer(-15)"
+          class="px-2.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 font-mono text-xs font-bold text-zinc-300 active:scale-95 transition">
+          -15s
+        </button>
+        <button onclick="adjustTimer(15)"
+          class="px-2.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 font-mono text-xs font-bold text-zinc-300 active:scale-95 transition">
+          +15s
+        </button>
+        <button onclick="startRestTimer(150, true)"
+          class="px-3 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-mono text-xs font-extrabold active:scale-95 transition shadow-md shadow-emerald-950/50">
+          2:30
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Alternative Modal -->
+  <div id="rename-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Alternativen anpassen</h3>
+        <button onclick="closeModal('rename-modal')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-zinc-400">Jede Alternative speichert ihre eigenen Gewichte & Wiederholungen separat.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Alternative 1 (Standard)</label>
+          <input id="rename-alt-0" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Alternative 2 (Ausweichübung)</label>
+          <input id="rename-alt-1" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('rename-modal')" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-semibold text-zinc-300">Abbrechen</button>
+        <button onclick="saveRenamedAlts()" class="px-4 py-2 rounded-xl bg-emerald-500 text-xs font-bold text-zinc-950">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History & Backup Modal -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[85vh] flex flex-col rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Trainingsverlauf & Backup</h3>
+        <button onclick="closeModal('history-modal')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-5 flex-1">
+        <!-- Backup Controls -->
+        <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2.5">
+          <div class="text-xs font-bold text-zinc-200">Daten-Sicherung (GitHub Pages / Browser-Wechsel)</div>
+          <p class="text-[11px] text-zinc-400">Alle Daten liegen lokal in deinem Browser. Exportiere regelmässig ein JSON-Backup.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="exportData()" class="px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold hover:bg-emerald-500/25 transition">
+              JSON Backup herunterladen
+            </button>
+            <label class="px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold hover:bg-zinc-700 transition cursor-pointer">
+              JSON importieren
+              <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Completed Sessions List -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Abgeschlossene Einheiten</div>
+          <div id="history-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * WORKOUT DATA DEFINITION (Fullbody A, B, C - 12 Sätze/Woche Struktur)
+     * =========================================================================
+     */
+    const WORKOUT_PLAN = {
+      A: {
+        badge: "Einheit A · Woche 1/3",
+        title: "Horizontaler Druck/Zug & Quad-Dominanz",
+        warmup: [
+          { id: "wu_ankle", label: "Weighted Ankle Stretch (2×30s pro Seite)" },
+          { id: "wu_hip", label: "Hip Shift & 2 Aufwärmsätze (50% / 75%)" }
+        ],
+        exercises: [
+          {
+            id: "fbA_1",
+            name: "Flachbankdrücken",
+            muscle: "Brust (4/12)",
+            superset: "Supersatz 1A",
+            alts: ["Langhantel", "Maschine"],
+            sets: [
+              { label: "Top-Set", target: "5–7 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbA_2",
+            name: "Hammer Strength MTS High Row",
+            muscle: "Rücken (4/12)",
+            superset: "Supersatz 1B",
+            alts: ["Steckgewicht", "Latzug breit"],
+            sets: [
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "9–11 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbA_3",
+            name: "Pendulum Squat / Beinpresse",
+            muscle: "Quads (2/8+)",
+            superset: null,
+            alts: ["Realleader Pendulum Squat", "Beinpresse"],
+            sets: [
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbA_4",
+            name: "Beinbeuger",
+            muscle: "Hamstrings (2/6+)",
+            superset: null,
+            alts: ["Liegend", "Sitzend"],
+            sets: [
+              { label: "Top-Set", target: "8–10 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbA_5",
+            name: "Schrägbankdrücken",
+            muscle: "Obere Brust (4/12)",
+            superset: null,
+            alts: ["Kurzhantel", "MTS Incline"],
+            sets: [
+              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbA_6",
+            name: "Kabelrudern sitzend",
+            muscle: "Upper Back (4/12)",
+            superset: null,
+            alts: ["Breit", "Neutral"],
+            sets: [
+              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbA_7",
+            name: "Seitheben",
+            muscle: "Seitl. Schulter (4/10+)",
+            superset: null,
+            alts: ["Kurzhantel", "Maschine"],
+            sets: [
+              { label: "Satz 1", target: "10–14 Wdh.", rir: "1 RIR" },
+              { label: "Satz 2", target: "10–14 Wdh.", rir: "1 RIR" },
+              { label: "Satz 3", target: "10–14 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 4", target: "10–14 Wdh.", rir: "0 RIR / Drop" }
+            ]
+          },
+          {
+            id: "fbA_8",
+            name: "Bizeps Curls",
+            muscle: "Bizeps (2/6 direkt)",
+            superset: "Arm-Kombi A",
+            alts: ["SZ-Curls", "Schrägbank-Curls"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbA_9",
+            name: "Trizepsdrücken am Kabel",
+            muscle: "Trizeps (2/6 direkt)",
+            superset: "Arm-Kombi B",
+            alts: ["Stange", "Seil"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbA_10",
+            name: "Wadenheben",
+            muscle: "Waden",
+            superset: "Arm-Kombi C",
+            alts: ["Stehend Maschine", "Beinpresse"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          }
+        ]
+      },
+
+      B: {
+        badge: "Einheit B · Woche 2/3",
+        title: "Vertikaler Zug/Druck & Hip-Hinge",
+        warmup: [
+          { id: "wu_ankle", label: "Weighted Ankle Stretch & Schulter-Mobilität" },
+          { id: "wu_hip", label: "Hip Shift & 2 Aufwärmsätze (50% / 75%)" }
+        ],
+        exercises: [
+          {
+            id: "fbB_1",
+            name: "Klimmzüge / Latzug",
+            muscle: "Latissimus (8/12)",
+            superset: null,
+            alts: ["Klimmzüge Zusatzgewicht", "Latzug breit"],
+            sets: [
+              { label: "Top-Set", target: "5–7 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbB_2",
+            name: "Schulterdrücken",
+            muscle: "Vord. Schulter / Obere Brust",
+            superset: null,
+            alts: ["Hammer Strength MTS", "Kurzhantel"],
+            sets: [
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbB_3",
+            name: "Rumänisches Kreuzheben (RDL)",
+            muscle: "Hamstrings / Glutes (4/6+)",
+            superset: null,
+            alts: ["Langhantel", "Kurzhantel"],
+            sets: [
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbB_4",
+            name: "Beinstrecker",
+            muscle: "Quads (4/8+)",
+            superset: null,
+            alts: ["Leg Extension Maschine", "Sissy Squat"],
+            sets: [
+              { label: "Top-Set", target: "10–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "12–15 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbB_5",
+            name: "Chest Press",
+            muscle: "Brust (6/12)",
+            superset: null,
+            alts: ["Maschine flach", "Leicht geneigt"],
+            sets: [
+              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbB_6",
+            name: "Rudern (schwer)",
+            muscle: "Upper Back (8/12)",
+            superset: null,
+            alts: ["T-Bar Row", "Brustgestütztes Rudern"],
+            sets: [
+              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbB_7",
+            name: "Seitheben",
+            muscle: "Seitl. Schulter (6/10+)",
+            superset: null,
+            alts: ["Kurzhantel", "Kabel"],
+            sets: [
+              { label: "Satz 1", target: "10–14 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "10–14 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbB_8",
+            name: "Hammer Curls",
+            muscle: "Bizeps / Brachialis (4/6)",
+            superset: "Arm-Kombi A",
+            alts: ["Kurzhantel", "Seil am Kabel"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbB_9",
+            name: "Overhead Trizeps-Extension",
+            muscle: "Trizeps langer Kopf (4/6)",
+            superset: "Arm-Kombi B",
+            alts: ["Kabel", "Kurzhantel"],
+            sets: [
+              { label: "Satz 1", target: "10–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "10–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbB_10",
+            name: "Wadenheben",
+            muscle: "Waden",
+            superset: "Arm-Kombi C",
+            alts: ["Sitzend", "An der Beinpresse"],
+            sets: [
+              { label: "Satz 1", target: "10–15 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "10–15 Wdh.", rir: "0–1 RIR" }
+            ]
+          }
+        ]
+      },
+
+      C: {
+        badge: "Einheit C · Woche 3/3",
+        title: "Hypertrophie-Volumen & Gelenkschonung",
+        warmup: [
+          { id: "wu_ankle", label: "Weighted Ankle Stretch (2×30s pro Seite)" },
+          { id: "wu_hip", label: "Hip Shift & 2 Aufwärmsätze (50% / 75%)" }
+        ],
+        exercises: [
+          {
+            id: "fbC_1",
+            name: "Schrägbankdrücken",
+            muscle: "Brust (8/12)",
+            superset: null,
+            alts: ["Multipresse", "Maschine"],
+            sets: [
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_2",
+            name: "Latzug",
+            muscle: "Latissimus (10/12)",
+            superset: null,
+            alts: ["Enger Parallelgriff", "Untergriff"],
+            sets: [
+              { label: "Top-Set", target: "8–10 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_3",
+            name: "Kniebeuge-Variante",
+            muscle: "Quads (6/8+)",
+            superset: null,
+            alts: ["Hack Squat", "Langhantel Kniebeuge"],
+            sets: [
+              { label: "Top-Set", target: "6–8 Wdh.", rir: "1 RIR" },
+              { label: "Back-off", target: "8–10 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_4",
+            name: "Beinbeuger sitzend",
+            muscle: "Hamstrings (6/6+)",
+            superset: null,
+            alts: ["Sitzend", "Liegend"],
+            sets: [
+              { label: "Top-Set", target: "8–10 Wdh.", rir: "0–1 RIR" },
+              { label: "Back-off", target: "10–12 Wdh.", rir: "1–2 RIR" }
+            ]
+          },
+          {
+            id: "fbC_5",
+            name: "Brust-Isolation",
+            muscle: "Brust (10–12/12)",
+            superset: null,
+            alts: ["Butterfly", "Cable Flys"],
+            sets: [
+              { label: "Satz 1", target: "10–14 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "10–14 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbC_6",
+            name: "Hintere Schulter / Upper Back",
+            muscle: "Rücken & Rear Delt (12/12)",
+            superset: null,
+            alts: ["Reverse Butterfly", "Face Pulls"],
+            sets: [
+              { label: "Satz 1", target: "12–15 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "12–15 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbC_7",
+            name: "Beinstrecker / Ausfallschritte",
+            muscle: "Quads (8/8+)",
+            superset: null,
+            alts: ["Leg Extension", "Ausfallschritte"],
+            sets: [
+              { label: "Satz 1", target: "10–14 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "10–14 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbC_8",
+            name: "Bizeps Isolation",
+            muscle: "Bizeps (6/6 direkt)",
+            superset: "Supersatz Arme A",
+            alts: ["Preacher Curls Maschine", "SZ-Preacher Curls"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          },
+          {
+            id: "fbC_9",
+            name: "Trizeps",
+            muscle: "Trizeps (6/6 direkt)",
+            superset: "Supersatz Arme B",
+            alts: ["Dips Maschine", "French Press"],
+            sets: [
+              { label: "Satz 1", target: "8–12 Wdh.", rir: "0–1 RIR" },
+              { label: "Satz 2", target: "8–12 Wdh.", rir: "0–1 RIR" }
+            ]
+          }
+        ]
+      }
+    };
+
+    /**
+     * =========================================================================
+     * STATE MANAGEMENT (localStorage)
+     * =========================================================================
+     */
+    const STORAGE_KEY = "fb3x_hypertrophy_tracker_v1";
+
+    let appState = {
+      activeDay: "A",
+      autoTimerEnabled: true,
+      selectedAlts: {},     // { [exerciseId]: 0 | 1 }
+      customAltNames: {},   // { [exerciseId]: ["Custom 1", "Custom 2"] }
+      warmupsDone: {},      // { [day_wuId]: boolean }
+      currentDraft: {},     // { [`${exerciseId}_alt${altIdx}_s${setIdx}`]: { weight, reps, done } }
+      lastSession: {},      // { [`${exerciseId}_alt${altIdx}`]: { date, sets: [{ weight, reps }] } }
+      history: []           // Array of completed workout summaries
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.error("Fehler beim Laden des localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error("Fehler beim Speichern:", e);
+        showToast("Speicher voll!", true);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * AUTOMATED 2:30 (150s) REST TIMER + WEB AUDIO BEEP
+     * =========================================================================
+     */
+    const DEFAULT_REST_SECONDS = 150; // 2:30
+    let timerRemaining = DEFAULT_REST_SECONDS;
+    let timerTotal = DEFAULT_REST_SECONDS;
+    let timerRunning = false;
+    let timerInterval = null;
+    let audioCtx = null;
+
+    function playTimerBeep() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        // Double chime beep
+        [0, 0.22].forEach((offset, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(idx === 0 ? 880 : 1174.66, now + offset);
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.25, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.22);
+        });
+      } catch (e) {
+        // Audio blocked or unsupported
+      }
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timer-display");
+      const progress = document.getElementById("timer-progress");
+      const badge = document.getElementById("timer-status-badge");
+      const playBtn = document.getElementById("timer-play-btn");
+      const bar = document.getElementById("timer-bar");
+
+      display.textContent = formatTime(timerRemaining);
+      const pct = timerTotal > 0 ? Math.min(100, Math.max(0, (timerRemaining / timerTotal) * 100)) : 0;
+      progress.style.width = `${pct}%`;
+
+      if (timerRunning) {
+        bar.classList.add("timer-active-glow");
+        display.classList.remove("text-amber-400");
+        display.classList.add("text-emerald-400");
+        badge.textContent = "Läuft";
+        badge.className = "text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400";
+        playBtn.innerHTML = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>`;
+      } else {
+        bar.classList.remove("timer-active-glow");
+        display.classList.remove("text-emerald-400");
+        display.classList.add(timerRemaining === 0 ? "text-amber-400" : "text-white");
+        badge.textContent = timerRemaining === 0 ? "Fertig!" : "Pause";
+        badge.className = timerRemaining === 0
+          ? "text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400"
+          : "text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400";
+        playBtn.innerHTML = `<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+      }
+    }
+
+    function startRestTimer(seconds = DEFAULT_REST_SECONDS, force = false) {
+      if (!force && !appState.autoTimerEnabled) return;
+      // Unlock audio context on user interaction
+      if (!audioCtx) {
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+      }
+
+      clearInterval(timerInterval);
+      timerTotal = seconds;
+      timerRemaining = seconds;
+      timerRunning = true;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (timerRemaining > 0) {
+          timerRemaining--;
+          updateTimerUI();
+          if (timerRemaining === 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            updateTimerUI();
+            playTimerBeep();
+            showToast("2:30 Pause vorbei – nächster Satz!");
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        updateTimerUI();
+      } else {
+        if (timerRemaining <= 0) {
+          startRestTimer(DEFAULT_REST_SECONDS, true);
+          return;
+        }
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            updateTimerUI();
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerRunning = false;
+              updateTimerUI();
+              playTimerBeep();
+              showToast("2:30 Pause vorbei – nächster Satz!");
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function adjustTimer(delta) {
+      timerRemaining = Math.max(0, timerRemaining + delta);
+      if (timerRemaining > timerTotal) timerTotal = timerRemaining;
+      updateTimerUI();
+    }
+
+    function toggleAutoTimer() {
+      appState.autoTimerEnabled = !appState.autoTimerEnabled;
+      saveState();
+      renderAutoTimerToggle();
+      showToast(appState.autoTimerEnabled ? "Auto-Timer (2:30) aktiviert" : "Auto-Timer deaktiviert");
+    }
+
+    function renderAutoTimerToggle() {
+      const btn = document.getElementById("auto-timer-toggle");
+      if (appState.autoTimerEnabled) {
+        btn.className = "px-2.5 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 text-xs font-semibold flex items-center gap-1.5 transition-all";
+      } else {
+        btn.className = "px-2.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-500 text-xs font-semibold flex items-center gap-1.5 transition-all";
+      }
+    }
+
+    /**
+     * =========================================================================
+     * RENDERING & INTERACTION LOGIC
+     * =========================================================================
+     */
+    function getAltNames(exercise) {
+      return appState.customAltNames[exercise.id] || exercise.alts;
+    }
+
+    function getSelectedAltIndex(exerciseId) {
+      return appState.selectedAlts[exerciseId] || 0;
+    }
+
+    function selectDay(day) {
+      appState.activeDay = day;
+      saveState();
+      renderApp();
+    }
+
+    function switchAlternative(exerciseId, altIndex) {
+      appState.selectedAlts[exerciseId] = altIndex;
+      saveState();
+      renderApp();
+    }
+
+    function toggleWarmup(day, wuId) {
+      const key = `${day}_${wuId}`;
+      appState.warmupsDone[key] = !appState.warmupsDone[key];
+      saveState();
+      renderWarmup();
+    }
+
+    // Triggered when weight or reps input changes
+    let inputTimerDebounce = null;
+    function handleSetInput(exerciseId, altIdx, setIdx, field, rawValue) {
+      const key = `${exerciseId}_alt${altIdx}_s${setIdx}`;
+      if (!appState.currentDraft[key]) {
+        appState.currentDraft[key] = { weight: "", reps: "", done: false };
+      }
+      appState.currentDraft[key][field] = rawValue;
+
+      const w = parseFloat(appState.currentDraft[key].weight);
+      const r = parseFloat(appState.currentDraft[key].reps);
+
+      // Automatically mark set as done if both weight & reps are entered
+      if (!isNaN(w) && w >= 0 && !isNaN(r) && r > 0) {
+        appState.currentDraft[key].done = true;
+      }
+
+      saveState();
+      updateSetRowVisuals(exerciseId, altIdx, setIdx);
+      updateProgressCounter();
+
+      // Automatically start 2:30 rest timer once both values are filled (debounced so typing multi-digit numbers doesn't stutter)
+      clearTimeout(inputTimerDebounce);
+      if (!isNaN(w) && w >= 0 && !isNaN(r) && r > 0) {
+        inputTimerDebounce = setTimeout(() => {
+          startRestTimer(DEFAULT_REST_SECONDS, false);
+        }, 650);
+      }
+    }
+
+    // Explicit checkmark button next to each set -> immediately starts 2:30 timer!
+    function toggleSetDone(exerciseId, altIdx, setIdx) {
+      const key = `${exerciseId}_alt${altIdx}_s${setIdx}`;
+      if (!appState.currentDraft[key]) {
+        appState.currentDraft[key] = { weight: "", reps: "", done: false };
+      }
+
+      // If inputs are empty, copy previous session values as quick-fill convenience!
+      const prevData = appState.lastSession[`${exerciseId}_alt${altIdx}`];
+      if (!appState.currentDraft[key].done && prevData && prevData.sets && prevData.sets[setIdx]) {
+        if (appState.currentDraft[key].weight === "") {
+          appState.currentDraft[key].weight = prevData.sets[setIdx].weight;
+        }
+        if (appState.currentDraft[key].reps === "") {
+          appState.currentDraft[key].reps = prevData.sets[setIdx].reps;
+        }
+      }
+
+      appState.currentDraft[key].done = !appState.currentDraft[key].done;
+      saveState();
+      renderApp();
+
+      if (appState.currentDraft[key].done) {
+        startRestTimer(DEFAULT_REST_SECONDS, false);
+      }
+    }
+
+    function checkProgressiveOverload(exerciseId, altIdx, setIdx, currentWeight, currentReps) {
+      const prevData = appState.lastSession[`${exerciseId}_alt${altIdx}`];
+      if (!prevData || !prevData.sets || !prevData.sets[setIdx]) return null;
+
+      const prevW = parseFloat(prevData.sets[setIdx].weight);
+      const prevR = parseFloat(prevData.sets[setIdx].reps);
+      const curW = parseFloat(currentWeight);
+      const curR = parseFloat(currentReps);
+
+      if (isNaN(prevW) || isNaN(prevR) || isNaN(curW) || isNaN(curR)) return null;
+
+      if (curW > prevW || (curW === prevW && curR > prevR)) {
+        return "PR"; // Beat last session!
+      }
+      if (curW === prevW && curR === prevR) {
+        return "EQ"; // Matched last session
+      }
+      return null;
+    }
+
+    function updateSetRowVisuals(exerciseId, altIdx, setIdx) {
+      const key = `${exerciseId}_alt${altIdx}_s${setIdx}`;
+      const row = document.getElementById(`row_${key}`);
+      const badge = document.getElementById(`po_${key}`);
+      if (!row) return;
+
+      const draft = appState.currentDraft[key] || { weight: "", reps: "", done: false };
+      const poStatus = checkProgressiveOverload(exerciseId, altIdx, setIdx, draft.weight, draft.reps);
+
+      if (draft.done) {
+        row.classList.add("bg-emerald-950/20", "border-emerald-500/30");
+        row.classList.remove("bg-zinc-950/60", "border-zinc-800/80");
+      } else {
+        row.classList.remove("bg-emerald-950/20", "border-emerald-500/30");
+        row.classList.add("bg-zinc-950/60", "border-zinc-800/80");
+      }
+
+      if (badge) {
+        if (poStatus === "PR") {
+          badge.innerHTML = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">+OVERLOAD</span>`;
+        } else if (poStatus === "EQ") {
+          badge.innerHTML = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300">=MATCH</span>`;
+        } else {
+          badge.innerHTML = ``;
+        }
+      }
+    }
+
+    function updateProgressCounter() {
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      let totalSets = 0;
+      let doneSets = 0;
+
+      plan.exercises.forEach(ex => {
+        const altIdx = getSelectedAltIndex(ex.id);
+        ex.sets.forEach((_, sIdx) => {
+          totalSets++;
+          const key = `${ex.id}_alt${altIdx}_s${sIdx}`;
+          if (appState.currentDraft[key]?.done) doneSets++;
+        });
+      });
+
+      document.getElementById("sets-counter").textContent = `${doneSets} / ${totalSets} Sätze`;
+      const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+      document.getElementById("session-progress-bar").style.width = `${pct}%`;
+    }
+
+    function renderWarmup() {
+      const day = appState.activeDay;
+      const container = document.getElementById("warmup-container");
+      container.innerHTML = WORKOUT_PLAN[day].warmup.map(wu => {
+        const checked = !!appState.warmupsDone[`${day}_${wu.id}`];
+        return `
+          <button onclick="toggleWarmup('${day}', '${wu.id}')"
+            class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all ${
+              checked
+                ? "bg-amber-500/10 border-amber-500/30 text-amber-200"
+                : "bg-zinc-950/60 border-zinc-800/80 text-zinc-300 hover:border-zinc-700"
+            }">
+            <div class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
+              checked ? "bg-amber-500 border-amber-500 text-zinc-950" : "border-zinc-600"
+            }">
+              ${checked ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
+            </div>
+            <span class="text-xs font-medium leading-snug ${checked ? "line-through opacity-75" : ""}">${wu.label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderApp() {
+      const day = appState.activeDay;
+      const plan = WORKOUT_PLAN[day];
+
+      // Update Day Tabs
+      ["A", "B", "C"].forEach(d => {
+        const tab = document.getElementById(`tab-${d}`);
+        if (d === day) {
+          tab.className = "day-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 text-zinc-950 shadow-lg shadow-emerald-950/50 transition-all";
+        } else {
+          tab.className = "day-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-zinc-200 transition-all";
+        }
+      });
+
+      document.getElementById("day-badge").textContent = plan.badge;
+      document.getElementById("day-title").textContent = plan.title;
+
+      renderAutoTimerToggle();
+      renderWarmup();
+
+      const container = document.getElementById("exercises-container");
+      container.innerHTML = plan.exercises.map((ex, index) => {
+        const altNames = getAltNames(ex);
+        const activeAlt = getSelectedAltIndex(ex.id);
+        const prevSession = appState.lastSession[`${ex.id}_alt${activeAlt}`];
+
+        // Build Previous Session Summary Banner for the currently selected alternative
+        let prevSummaryHTML = `<span class="text-zinc-500">Noch kein Eintrag für <strong class="text-zinc-300">${altNames[activeAlt]}</strong></span>`;
+        if (prevSession && prevSession.sets && prevSession.sets.length > 0) {
+          const validSets = prevSession.sets
+            .map((s, i) => (s.weight !== "" || s.reps !== "") ? `S${i+1}: <span class="text-white font-bold">${s.weight || 0}kg × ${s.reps || 0}</span>` : null)
+            .filter(Boolean);
+          if (validSets.length > 0) {
+            prevSummaryHTML = `
+              <span class="text-zinc-400">Letztes Mal (${prevSession.date || 'kürzlich'}):</span>
+              <span class="font-mono text-xs text-emerald-300 ml-1">${validSets.join(" · ")}</span>
+            `;
+          }
+        }
+
+        const setsHTML = ex.sets.map((s, sIdx) => {
+          const key = `${ex.id}_alt${activeAlt}_s${sIdx}`;
+          const draft = appState.currentDraft[key] || { weight: "", reps: "", done: false };
+          const prevSet = prevSession?.sets?.[sIdx];
+          const prevPlaceholderW = prevSet?.weight ? `${prevSet.weight}` : "kg";
+          const prevPlaceholderR = prevSet?.reps ? `${prevSet.reps}` : "Wdh";
+          const poStatus = checkProgressiveOverload(ex.id, activeAlt, sIdx, draft.weight, draft.reps);
+
+          return `
+            <div id="row_${key}" class="p-2.5 rounded-xl border transition-all ${
+              draft.done
+                ? "bg-emerald-950/20 border-emerald-500/30"
+                : "bg-zinc-950/60 border-zinc-800/80"
+            }">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-zinc-200">${s.label}</span>
+                  <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-zinc-800/90 text-zinc-300">${s.target}</span>
+                  <span class="text-[10px] font-semibold text-amber-400/90">${s.rir}</span>
+                </div>
+                <div id="po_${key}">
+                  ${poStatus === "PR"
+                    ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">+OVERLOAD</span>`
+                    : poStatus === "EQ"
+                    ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300">=MATCH</span>`
+                    : ""}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 gap-2 items-center">
+                <!-- Weight Input -->
+                <div class="col-span-5 relative">
+                  <input type="number" step="0.5" inputmode="decimal"
+                    value="${draft.weight}"
+                    placeholder="${prevPlaceholderW}"
+                    onchange="handleSetInput('${ex.id}', ${activeAlt}, ${sIdx}, 'weight', this.value)"
+                    oninput="handleSetInput('${ex.id}', ${activeAlt}, ${sIdx}, 'weight', this.value)"
+                    class="w-full pl-3 pr-8 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700/80 focus:border-emerald-500 focus:outline-none font-mono text-sm font-bold text-white placeholder:text-zinc-600" />
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono text-zinc-500 pointer-events-none">kg</span>
+                </div>
+
+                <!-- Reps Input -->
+                <div class="col-span-5 relative">
+                  <input type="number" step="1" inputmode="numeric"
+                    value="${draft.reps}"
+                    placeholder="${prevPlaceholderR}"
+                    onchange="handleSetInput('${ex.id}', ${activeAlt}, ${sIdx}, 'reps', this.value)"
+                    oninput="handleSetInput('${ex.id}', ${activeAlt}, ${sIdx}, 'reps', this.value)"
+                    class="w-full pl-3 pr-10 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700/80 focus:border-emerald-500 focus:outline-none font-mono text-sm font-bold text-white placeholder:text-zinc-600" />
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono text-zinc-500 pointer-events-none">Wdh</span>
+                </div>
+
+                <!-- Check / Start Timer Button -->
+                <div class="col-span-2 flex justify-end">
+                  <button onclick="toggleSetDone('${ex.id}', ${activeAlt}, ${sIdx})"
+                    title="Satz abhaken & 2:30 Timer starten"
+                    class="w-full h-[42px] rounded-xl border flex items-center justify-center transition-all active:scale-95 ${
+                      draft.done
+                        ? "bg-emerald-500 border-emerald-400 text-zinc-950 shadow-md shadow-emerald-950/50"
+                        : "bg-zinc-900 hover:bg-zinc-800 border-zinc-700 text-zinc-400"
+                    }">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800/90 shadow-lg space-y-3">
+            <!-- Card Header -->
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="font-mono text-xs font-bold text-zinc-500">#${index + 1}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${ex.muscle}</span>
+                  ${ex.superset ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">${ex.superset}</span>` : ""}
+                </div>
+                <h3 class="text-base font-extrabold text-white tracking-tight">${ex.name}</h3>
+              </div>
+
+              <!-- Edit Alternatives Button -->
+              <button onclick="openRenameModal('${ex.id}')" title="Alternativen umbenennen"
+                class="p-2 rounded-xl bg-zinc-950/70 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 transition shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Alternative Selector Pills (Independent Tracking per Option!) -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-zinc-950 border border-zinc-800/90">
+              ${altNames.map((altLabel, altIdx) => {
+                const isSelected = activeAlt === altIdx;
+                const hasHistory = !!appState.lastSession[`${ex.id}_alt${altIdx}`];
+                return `
+                  <button onclick="switchAlternative('${ex.id}', ${altIdx})"
+                    class="py-2 px-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 truncate ${
+                      isSelected
+                        ? "bg-zinc-800 text-emerald-400 border border-emerald-500/30 shadow-sm"
+                        : "text-zinc-400 hover:text-zinc-200"
+                    }">
+                    <span class="truncate">${altLabel}</span>
+                    ${hasHistory ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Verlauf vorhanden"></span>` : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Previous Session Reference Box -->
+            <div class="px-3 py-2 rounded-xl bg-zinc-950/90 border border-zinc-800/70 text-xs flex items-center justify-between flex-wrap gap-1">
+              <div>${prevSummaryHTML}</div>
+            </div>
+
+            <!-- Sets List -->
+            <div class="space-y-2">
+              ${setsHTML}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateProgressCounter();
+      updateTimerUI();
+    }
+
+    /**
+     * =========================================================================
+     * FINISH WORKOUT, HISTORY & JSON BACKUP
+     * =========================================================================
+     */
+    function finishWorkout() {
+      const day = appState.activeDay;
+      const plan = WORKOUT_PLAN[day];
+      const todayStr = new Date().toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "2-digit" });
+
+      let loggedExercisesCount = 0;
+      const sessionDetails = [];
+
+      plan.exercises.forEach(ex => {
+        const altIdx = getSelectedAltIndex(ex.id);
+        const altName = getAltNames(ex)[altIdx];
+        const setsLogged = [];
+        let hasAnyValue = false;
+
+        ex.sets.forEach((_, sIdx) => {
+          const key = `${ex.id}_alt${altIdx}_s${sIdx}`;
+          const draft = appState.currentDraft[key];
+          if (draft && (draft.weight !== "" || draft.reps !== "")) {
+            hasAnyValue = true;
+            setsLogged.push({ weight: draft.weight, reps: draft.reps });
+          } else {
+            setsLogged.push({ weight: "", reps: "" });
+          }
+        });
+
+        if (hasAnyValue) {
+          loggedExercisesCount++;
+          // Save specifically for this exercise + alternative combination!
+          appState.lastSession[`${ex.id}_alt${altIdx}`] = {
+            date: todayStr,
+            altName: altName,
+            sets: setsLogged
+          };
+
+          sessionDetails.push({
+            exercise: ex.name,
+            alt: altName,
+            sets: setsLogged.filter(s => s.weight !== "" || s.reps !== "")
+          });
+        }
+      });
+
+      if (loggedExercisesCount === 0) {
+        showToast("Bitte trage zuerst mindestens einen Satz ein.", true);
+        return;
+      }
+
+      // Add to history log
+      appState.history.unshift({
+        id: Date.now(),
+        day: day,
+        title: plan.title,
+        date: new Date().toLocaleString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        exercises: sessionDetails
+      });
+
+      // Clear current draft inputs for this day so next session starts clean with updated "Letztes Mal"
+      plan.exercises.forEach(ex => {
+        [0, 1].forEach(altIdx => {
+          ex.sets.forEach((_, sIdx) => {
+            delete appState.currentDraft[`${ex.id}_alt${altIdx}_s${sIdx}`];
+          });
+        });
+      });
+      plan.warmup.forEach(wu => {
+        delete appState.warmupsDone[`${day}_${wu.id}`];
+      });
+
+      saveState();
+      renderApp();
+      showToast(`Fullbody ${day} gespeichert! Neue Referenzwerte aktiv.`);
+    }
+
+    function resetCurrentInputs() {
+      const day = appState.activeDay;
+      const plan = WORKOUT_PLAN[day];
+      plan.exercises.forEach(ex => {
+        [0, 1].forEach(altIdx => {
+          ex.sets.forEach((_, sIdx) => {
+            delete appState.currentDraft[`${ex.id}_alt${altIdx}_s${sIdx}`];
+          });
+        });
+      });
+      plan.warmup.forEach(wu => {
+        delete appState.warmupsDone[`${day}_${wu.id}`];
+      });
+      saveState();
+      renderApp();
+      showToast("Aktuelle Eingabefelder geleert");
+    }
+
+    function copyCurrentDraft() {
+      const day = appState.activeDay;
+      const plan = WORKOUT_PLAN[day];
+      const lines = [`FULLBODY ${day} – ${new Date().toLocaleDateString("de-CH")}`, ""];
+
+      plan.exercises.forEach(ex => {
+        const altIdx = getSelectedAltIndex(ex.id);
+        const altName = getAltNames(ex)[altIdx];
+        const setStrings = [];
+        ex.sets.forEach((s, sIdx) => {
+          const d = appState.currentDraft[`${ex.id}_alt${altIdx}_s${sIdx}`];
+          if (d && (d.weight || d.reps)) {
+            setStrings.push(`${s.label}: ${d.weight || 0}kg × ${d.reps || 0}`);
+          }
+        });
+        if (setStrings.length > 0) {
+          lines.push(`• ${ex.name} (${altName}): ${setStrings.join(" | ")}`);
+        }
+      });
+
+      if (lines.length <= 2) {
+        showToast("Noch keine Werte zum Kopieren eingetragen.", true);
+        return;
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = lines.join("\n");
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      showToast("Training in Zwischenablage kopiert!");
+    }
+
+    /**
+     * =========================================================================
+     * MODALS (Rename Alternatives & History/Backup)
+     * =========================================================================
+     */
+    let renamingExerciseId = null;
+
+    function openRenameModal(exerciseId) {
+      renamingExerciseId = exerciseId;
+      let exObj = null;
+      Object.values(WORKOUT_PLAN).forEach(dayPlan => {
+        const found = dayPlan.exercises.find(e => e.id === exerciseId);
+        if (found) exObj = found;
+      });
+      if (!exObj) return;
+
+      const currentNames = getAltNames(exObj);
+      document.getElementById("rename-alt-0").value = currentNames[0] || "";
+      document.getElementById("rename-alt-1").value = currentNames[1] || "";
+
+      const modal = document.getElementById("rename-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function saveRenamedAlts() {
+      if (!renamingExerciseId) return;
+      const a0 = document.getElementById("rename-alt-0").value.trim() || "Alternative 1";
+      const a1 = document.getElementById("rename-alt-1").value.trim() || "Alternative 2";
+      appState.customAltNames[renamingExerciseId] = [a0, a1];
+      saveState();
+      closeModal("rename-modal");
+      renderApp();
+      showToast("Alternativen aktualisiert");
+    }
+
+    function openModal(modalId) {
+      if (modalId === "history-modal") {
+        renderHistoryList();
+      }
+      const modal = document.getElementById(modalId);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById("history-list");
+      if (!appState.history || appState.history.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-500 text-center">Noch keine abgeschlossenen Workouts vorhanden.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.history.map(item => `
+        <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-400">Fullbody ${item.day}</span>
+            <span class="text-[11px] font-mono text-zinc-400">${item.date}</span>
+          </div>
+          <div class="space-y-1">
+            ${item.exercises.map(ex => `
+              <div class="text-xs text-zinc-300 flex justify-between gap-2 border-t border-zinc-900 pt-1">
+                <span class="truncate"><strong class="text-zinc-200">${ex.exercise}</strong> <span class="text-zinc-500">(${ex.alt})</span></span>
+                <span class="font-mono text-[11px] text-zinc-400 shrink-0">
+                  ${ex.sets.map(s => `${s.weight || 0}×${s.reps || 0}`).join(", ")}
+                </span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function exportData() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const dlAnchor = document.createElement("a");
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", `fb3x-backup-${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast("JSON-Backup heruntergeladen");
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && typeof imported === "object") {
+            appState = { ...appState, ...imported };
+            saveState();
+            renderApp();
+            renderHistoryList();
+            showToast("Backup erfolgreich wiederhergestellt!");
+          }
+        } catch (err) {
+          showToast("Ungültige Backup-Datei!", true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /**
+     * =========================================================================
+     * TOAST HELPER
+     * =========================================================================
+     */
+    let toastTimeout = null;
+    function showToast(msg, isWarning = false) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-msg");
+      const iconEl = document.getElementById("toast-icon");
+
+      msgEl.textContent = msg;
+      iconEl.className = isWarning ? "w-2 h-2 rounded-full bg-amber-400" : "w-2 h-2 rounded-full bg-emerald-400";
+
+      toast.classList.remove("opacity-0", "-translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    // Boot App
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
